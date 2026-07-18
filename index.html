@@ -3,8 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Restaurante El Ancla - Disfruta de los mejores paquetes de pasadía en Las Isletas de Granada, Nicaragua. Transporte en lancha, piscina y comida deliciosa.">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:title" content="Restaurante El Ancla | Las Isletas de Granada">
+    <meta property="og:description" content="Paquetes de pasadía en Las Isletas con transporte, piscina y menú local.">
+    <meta property="og:type" content="business.business">
+    
     <title>Restaurante El Ancla | Las Isletas de Granada</title>
     
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>⚓</text></svg>">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     
     <style>
@@ -13,6 +20,10 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -24,7 +35,7 @@
 
         /* --- BARRA DE NAVEGACIÓN --- */
         header {
-            background-color: rgba(15, 23, 42, 0.95);
+            background-color: rgba(15, 23, 42, 0.98);
             position: fixed;
             top: 0;
             left: 0;
@@ -35,13 +46,16 @@
             align-items: center;
             border-bottom: 2px solid #b45309; /* Línea dorada / madera elegante */
             z-index: 1000;
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
         }
 
         .header-logo {
             display: flex;
             align-items: center;
             gap: 10px;
+            text-decoration: none;
+            cursor: pointer;
         }
 
         .header-logo img {
@@ -60,6 +74,40 @@
             color: #fbbf24; /* Dorado elegante */
         }
 
+        /* Menú hamburguesa (oculto en pantallas grandes) */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: #fbbf24;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        nav {
+            display: flex;
+        }
+
         .nav-links {
             display: flex;
             list-style: none;
@@ -67,15 +115,20 @@
         }
 
         .nav-links a {
-            color: #f8fafc;
+            color: #e2e8f0;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 500;
             font-size: 0.95rem;
-            transition: color 0.3s;
+            transition: color 0.3s ease;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
         }
 
-        .nav-links a:hover {
+        .nav-links a:hover,
+        .nav-links a:focus {
             color: #fbbf24;
+            border-bottom-color: #fbbf24;
+            outline: none;
         }
 
         /* --- PORTADA PRINCIPAL (HERO) --- */
@@ -90,6 +143,7 @@
             /* Fondo con la foto real del restaurante frente al lago */
             background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), 
                         url('https://i.ibb.co/m5FL5Gvj/Screenshot-2026-07-17-17-21-59-185-com-facebook-katana.png') no-repeat center center/cover;
+            background-attachment: fixed;
         }
 
         .hero-logo-main {
@@ -101,6 +155,7 @@
             border-radius: 50%;
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
             margin-bottom: 25px;
+            animation: fadeInDown 0.8s ease-out;
         }
 
         .hero h1 {
@@ -109,6 +164,7 @@
             margin-bottom: 12px;
             color: #ffffff;
             text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+            animation: fadeInUp 0.8s ease-out 0.1s both;
         }
 
         .hero p {
@@ -116,6 +172,7 @@
             color: #cbd5e1;
             margin-bottom: 35px;
             max-width: 600px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
         }
 
         .btn-action {
@@ -128,14 +185,48 @@
             border-radius: 5px;
             box-shadow: 0 4px 15px rgba(180, 83, 9, 0.4);
             transition: all 0.3s ease;
+            border: 2px solid #b45309;
+            cursor: pointer;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
         }
 
-        .btn-action:hover {
+        .btn-action:hover,
+        .btn-action:focus {
             background-color: #d97706;
+            border-color: #fbbf24;
             transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(180, 83, 9, 0.6);
+            outline: none;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* --- SECCIÓN DE PAQUETES CON TRANSPARENCIAS --- */
+        main {
+            display: contents;
+        }
+
         .section-container {
             padding: 70px 20px;
             max-width: 1100px;
@@ -158,6 +249,11 @@
             background-color: #fbbf24;
             margin: 10px auto 0 auto;
             border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .section-title:hover::after {
+            width: 80px;
         }
 
         .section-subtitle {
@@ -169,8 +265,10 @@
 
         .packages-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
         }
 
         /* TARJETAS CON EL HERMOSO EFECTO TRANSPARENTE EN EL FONDO */
@@ -182,6 +280,13 @@
             display: flex;
             flex-direction: column;
             position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            border-color: rgba(251, 191, 36, 0.4);
         }
 
         /* Tarjeta 1: Transparencia elegante sobre la foto de la piscina */
@@ -201,12 +306,19 @@
             height: 230px;
             overflow: hidden;
             position: relative;
+            background-color: rgba(100, 100, 100, 0.3);
         }
 
         .package-header-img img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            loading: lazy;
+            transition: transform 0.3s ease;
+        }
+
+        .package-card:hover .package-header-img img {
+            transform: scale(1.05);
         }
 
         .package-badge {
@@ -215,10 +327,11 @@
             right: 15px;
             background-color: #fbbf24;
             color: #0f172a;
-            padding: 6px 14px;
+            padding: 8px 16px;
             font-weight: 700;
             border-radius: 4px;
             font-size: 0.85rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
         }
 
         .package-info {
@@ -226,7 +339,7 @@
             display: flex;
             flex-direction: column;
             flex-grow: 1;
-            background: rgba(15, 23, 42, 0.5); /* Capa extra transparente */
+            background: rgba(15, 23, 42, 0.6); /* Capa extra transparente mejorada */
         }
 
         .package-info h3 {
@@ -246,8 +359,14 @@
             font-size: 0.95rem;
             color: #e2e8f0;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 10px;
+        }
+
+        .menu-item {
+            padding-left: 12px;
+            font-style: italic;
+            color: #fbbf24;
         }
 
         /* Viñeta elegante con forma de ancla */
@@ -255,21 +374,35 @@
             content: '⚓';
             color: #fbbf24;
             font-size: 0.9rem;
+            flex-shrink: 0;
+            margin-top: 2px;
         }
 
         /* --- SECCIÓN CONTACTO --- */
         .contact-section {
-            background-color: #0b111e;
+            background: linear-gradient(135deg, #0b111e 0%, #1a2540 100%);
             border-top: 1px solid rgba(251, 191, 36, 0.2);
             text-align: center;
             padding: 60px 20px;
         }
 
+        .contact-section .section-title {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .contact-section p {
+            color: #94a3b8;
+            max-width: 500px;
+            margin: 10px auto 20px auto;
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
         .contact-btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
-            padding: 15px 40px;
+            padding: 16px 45px;
             background-color: #25d366; /* Verde WhatsApp profesional */
             color: white;
             text-decoration: none;
@@ -277,42 +410,211 @@
             border-radius: 5px;
             box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
             font-size: 1.1rem;
-            transition: transform 0.3s;
+            transition: all 0.3s ease;
             margin-top: 15px;
+            border: 2px solid #25d366;
+            cursor: pointer;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+            rel: "noopener noreferrer";
         }
 
-        .contact-btn:hover {
+        .contact-btn:hover,
+        .contact-btn:focus {
+            background-color: #20ba56;
+            border-color: #fbbf24;
             transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.5);
+            outline: none;
         }
 
-        /* --- AJUSTES PARA PANTALLAS DE CELULARES --- */
-        @media (max-width: 768px) {
-            header { padding: 12px 15px; }
-            .logo-text { font-size: 1.3rem; }
-            .nav-links { gap: 15px; }
-            .nav-links a { font-size: 0.9rem; }
+        /* --- ACCESIBILIDAD: Skip to content link --- */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #fbbf24;
+            color: #0f172a;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 100;
+            font-weight: 600;
+        }
 
-            .hero h1 { font-size: 2.3rem; }
-            .hero p { font-size: 1rem; }
-            .hero-logo-main { width: 120px; height: 120px; }
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* --- AJUSTES PARA PANTALLAS MEDIANAS (TABLETS) --- */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .packages-grid {
+                gap: 25px;
+            }
+        }
+
+        /* --- AJUSTES PARA PANTALLAS PEQUEÑAS (CELULARES) --- */
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 15px;
+            }
+
+            .logo-text {
+                font-size: 1.3rem;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: rgba(15, 23, 42, 0.98);
+                flex-direction: column;
+                padding: 20px;
+                border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+                backdrop-filter: blur(10px);
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links a {
+                padding: 10px 0;
+                text-align: left;
+            }
+
+            .hero {
+                padding: 100px 15px 50px 15px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+            }
+
+            .hero-logo-main {
+                width: 100px;
+                height: 100px;
+            }
 
             .packages-grid {
                 grid-template-columns: 1fr; /* Una tarjeta debajo de la otra en móviles */
-                gap: 25px;
+                gap: 20px;
             }
-            .package-header-img { height: 210px; }
-            .section-title { font-size: 2rem; }
+
+            .package-header-img {
+                height: 200px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .section-container {
+                padding: 50px 15px;
+            }
+
+            .contact-section {
+                padding: 50px 15px;
+            }
+
+            .btn-action,
+            .contact-btn {
+                font-size: 1rem;
+                padding: 12px 30px;
+            }
+        }
+
+        /* --- AJUSTES PARA PANTALLAS MUY PEQUEÑAS --- */
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem;
+                margin-bottom: 10px;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+                margin-bottom: 20px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .section-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .package-info h3 {
+                font-size: 1.3rem;
+            }
+
+            .package-info ul li {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* --- Mejora de contraste para accesibilidad --- */
+        @media (prefers-contrast: more) {
+            .nav-links a {
+                color: #ffffff;
+            }
+
+            .section-subtitle {
+                color: #b4c5d6;
+            }
+        }
+
+        /* --- Respeta preferencias de movimiento --- */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            html {
+                scroll-behavior: auto;
+            }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="header-logo">
-            <img src="https://i.ibb.co/KcW50T1c/Screenshot-2026-07-17-17-21-32-823-com-facebook-katana.png" alt="Logo de El Ancla">
+    <!-- Skip to main content link para accesibilidad -->
+    <a href="#inicio" class="skip-link">Saltar al contenido principal</a>
+
+    <header role="banner">
+        <div class="header-logo" href="#inicio">
+            <img src="https://i.ibb.co/KcW50T1c/Screenshot-2026-07-17-17-21-32-823-com-facebook-katana.png" alt="Logo de El Ancla" width="40" height="40" loading="lazy">
             <span class="logo-text">El Ancla</span>
         </div>
-        <nav>
+        <button class="menu-toggle" aria-label="Abrir menú de navegación" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav role="navigation" aria-label="Navegación principal">
             <ul class="nav-links">
                 <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#paquetes">Planes</a></li>
@@ -321,65 +623,116 @@
         </nav>
     </header>
 
-    <section class="hero" id="inicio">
-        <img src="https://i.ibb.co/KcW50T1c/Screenshot-2026-07-17-17-21-32-823-com-facebook-katana.png" class="hero-logo-main" alt="Logo Oficial">
-        <h1>Restaurante El Ancla</h1>
-        <p>Disfruta de la mejor sazón frente al lago, rodeado de la naturaleza única y la tranquilidad de Las Isletas de Granada, Nicaragua.</p>
-        <a href="#paquetes" class="btn-action">Ver Planes de Pasadía</a>
-    </section>
+    <main>
+        <section class="hero" id="inicio">
+            <img src="https://i.ibb.co/KcW50T1c/Screenshot-2026-07-17-17-21-32-823-com-facebook-katana.png" class="hero-logo-main" alt="Logo Oficial de Restaurante El Ancla" width="150" height="150" loading="lazy">
+            <h1>Restaurante El Ancla</h1>
+            <p>Disfruta de la mejor sazón frente al lago, rodeado de la naturaleza única y la tranquilidad de Las Isletas de Granada, Nicaragua.</p>
+            <a href="#paquetes" class="btn-action">Ver Planes de Pasadía</a>
+        </section>
 
-    <section class="section-container" id="paquetes">
-        <h2 class="section-title">Nuestros Paquetes</h2>
-        <p class="section-subtitle">Disfruta en familia o con amigos de un día espectacular (Mínimo 12 personas)</p>
+        <section class="section-container" id="paquetes">
+            <h2 class="section-title">Nuestros Paquetes</h2>
+            <p class="section-subtitle">Disfruta en familia o con amigos de un día espectacular (Mínimo 12 personas)</p>
 
-        <div class="packages-grid">
+            <div class="packages-grid" role="region" aria-label="Paquetes disponibles">
+                
+                <article class="package-card card-eco">
+                    <div class="package-header-img">
+                        <span class="package-badge" aria-label="Precio desde 250 córdobas por persona">Desde C$250 P/P</span>
+                        <img src="https://i.ibb.co/2YSPDpVL/Screenshot-2026-07-17-17-21-13-297-com-facebook-katana.png" alt="Instalaciones y piscina del Restaurante El Ancla" width="100%" loading="lazy">
+                    </div>
+                    <div class="package-info">
+                        <h3>Pasadía Económico</h3>
+                        <ul>
+                            <li>Transporte de ida y vuelta en lancha incluido.</li>
+                            <li>Uso completo de la piscina y áreas de descanso frente al lago.</li>
+                            <li>Permitido traer tu propia comida y snacks.</li>
+                            <li>Un ambiente fresco, privado y natural.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="package-card card-menu">
+                    <div class="package-header-img">
+                        <span class="package-badge" aria-label="Precio desde 750 córdobas por persona">Desde C$750 P/P</span>
+                        <img src="https://i.ibb.co/nq8Cdq4V/Screenshot-2026-07-17-17-22-21-594-com-facebook-katana.png" alt="Menú de almuerzos del Restaurante El Ancla" width="100%" loading="lazy">
+                    </div>
+                    <div class="package-info">
+                        <h3>Pasadía con Almuerzo Completo</h3>
+                        <ul>
+                            <li>Transporte marítimo ida y vuelta garantizado.</li>
+                            <li>Uso de la piscina y cómodas instalaciones al aire libre.</li>
+                            <li><strong>Menú de Almuerzo Incluido (A elegir):</strong></li>
+                            <li class="menu-item">Pescado Frito Personal (Guapote)</li>
+                            <li class="menu-item">Filete de Pez (Tilapia)</li>
+                            <li class="menu-item">Filete de Pollo de la casa</li>
+                            <li>Acompañados con arroz, tostones calientitos, ensalada y limón.</li>
+                        </ul>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="contact-section" id="reservas">
+            <h2 class="section-title">¿Planeando tu próxima visita?</h2>
+            <p>Haz la reservación de tu grupo con tiempo para coordinar tu lancha de transporte hacia las Isletas.</p>
             
-            <div class="package-card card-eco">
-                <div class="package-header-img">
-                    <span class="package-badge">Desde C$250 P/P</span>
-                    <img src="https://i.ibb.co/2YSPDpVL/Screenshot-2026-07-17-17-21-13-297-com-facebook-katana.png" alt="Instalaciones de El Ancla">
-                </div>
-                <div class="package-info">
-                    <h3>Pasadía Económico</h3>
-                    <ul>
-                        <li>Transporte de ida y vuelta en lancha incluido.</li>
-                        <li>Uso completo de la piscina y áreas de descanso frente al lago.</li>
-                        <li>Permitido traer tu propia comida y snacks.</li>
-                        <li>Un ambiente fresco, privado y natural.</li>
-                    </ul>
-                </div>
-            </div>
+            <a href="https://wa.me/50589343467?text=Hola!%20Quiero%20pedir%20información%20para%20reservar%20en%20el%20Restaurante%20El%20Ancla" target="_blank" rel="noopener noreferrer" class="contact-btn" aria-label="Reservar por WhatsApp - Se abrirá en nueva ventana">
+                💬 Reservar por WhatsApp
+            </a>
+        </section>
+    </main>
 
-            <div class="package-card card-menu">
-                <div class="package-header-img">
-                    <span class="package-badge">Desde C$750 P/P</span>
-                    <img src="https://i.ibb.co/nq8Cdq4V/Screenshot-2026-07-17-17-22-21-594-com-facebook-katana.png" alt="Menú de Almuerzos El Ancla">
-                </div>
-                <div class="package-info">
-                    <h3>Pasadía con Almuerzo Completo</h3>
-                    <ul>
-                        <li>Transporte marítimo ida y vuelta garantizado.</li>
-                        <li>Uso de la piscina y cómodas instalaciones al aire libre.</li>
-                        <li><strong>Menú de Almuerzo Incluido (A elegir):</strong></li>
-                        <li style="padding-left: 12px; font-style: italic; color: #fbbf24;">Pescado Frito Personal (Guapote)</li>
-                        <li style="padding-left: 12px; font-style: italic; color: #fbbf24;">Filete de Pez (Tilapia)</li>
-                        <li style="padding-left: 12px; font-style: italic; color: #fbbf24;">Filete de Pollo de la casa</li>
-                        <li>Acompañados con arroz, tostones calientitos, ensalada y limón.</li>
-                    </ul>
-                </div>
-            </div>
+    <!-- JSON-LD Schema para SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Restaurante El Ancla",
+        "image": "https://i.ibb.co/m5FL5Gvj/Screenshot-2026-07-17-17-21-59-185-com-facebook-katana.png",
+        "description": "Restaurante frente al lago en Las Isletas de Granada con piscina y paquetes de pasadía",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Las Isletas",
+            "addressLocality": "Granada",
+            "addressCountry": "NI"
+        },
+        "telephone": "+50589343467",
+        "url": "https://miguelchavarri38282-coder.github.io/Isla-el-coyol-/",
+        "priceRange": "C$250-C$750",
+        "servesCuisine": "Cocina Nicaragüense",
+        "hasMenu": "https://miguelchavarri38282-coder.github.io/Isla-el-coyol-/"
+    }
+    </script>
 
-        </div>
-    </section>
+    <!-- Script para menú móvil -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const nav = document.querySelector('nav');
 
-    <section class="contact-section" id="reservas">
-        <h2 class="section-title">¿Planeando tu próxima visita?</h2>
-        <p style="color: #94a3b8; max-width: 500px; margin: 10px auto 20px auto;">Haz la reservación de tu grupo con tiempo para coordinar tu lancha de transporte hacia las Isletas.</p>
-        
-        <a href="https://wa.me/50589343467?text=Hola!%20Quiero%20pedir%20información%20para%20reservar%20en%20el%20Restaurante%20El%20Ancla" target="_blank" class="contact-btn">
-            💬 Reservar por WhatsApp
-        </a>
-    </section>
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            nav.classList.toggle('active');
+        });
+
+        // Cerrar menú cuando se hace clic en un enlace
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                nav.classList.remove('active');
+            });
+        });
+
+        // Cerrar menú cuando se hace clic fuera
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('header')) {
+                menuToggle.classList.remove('active');
+                nav.classList.remove('active');
+            }
+        });
+    </script>
 
 </body>
 </html>
